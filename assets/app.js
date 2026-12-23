@@ -236,7 +236,7 @@ const EXPERIENCE = [
     company: 'Spartan Health',
     domain: 'IT · SYSTEMS ARCHITECTURE',
     location: 'Hybrid',
-    dates: 'Aug 2025 to Present',
+    dates: 'Aug 2025 to Sep 2026',
     summary: 'Driving digital transformation with scalable automation and customer-support integrations, including the "DriveGen" and "Fullship" tools.',
     bullets: [
       'DriveGen document and report automation with Google Apps Script and Node.js logic',
@@ -249,7 +249,7 @@ const EXPERIENCE = [
     company: 'Dog Welfare Ltd',
     domain: 'IT · AUTOMATION',
     location: 'Hybrid',
-    dates: 'Jan 2026 to Present',
+    dates: 'Jan 2026 to May 2026',
     summary: 'Building lightweight, secure operational tools for client communication and Video Sales Letter (VSL) analytics.',
     bullets: [
       'IMAP/SMTP communication bridge without a third-party helpdesk',
