@@ -127,6 +127,88 @@ function setupTiltCards() {
 }
 
 // =============================================================================
+// INTERACTIVE XLUNA CASE
+// =============================================================================
+function setupInteractiveCase() {
+  const stage = $('[data-xluna-case-stage]');
+  const model = $('[data-xluna-case-model]');
+  if (!stage || !model) return;
+
+  const initial = { x: -6, y: -28 };
+  let rotation = { ...initial };
+  let drag = null;
+
+  const render = () => {
+    model.style.transform = `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`;
+  };
+
+  stage.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    drag = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      startX: rotation.x,
+      startY: rotation.y,
+    };
+    stage.setPointerCapture(event.pointerId);
+    stage.classList.add('is-dragging');
+  });
+
+  stage.addEventListener('pointermove', (event) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    rotation = {
+      x: Math.max(-22, Math.min(22, drag.startX - (event.clientY - drag.y) * 0.35)),
+      y: drag.startY + (event.clientX - drag.x) * 0.55,
+    };
+    render();
+  });
+
+  const endDrag = (event) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    drag = null;
+    stage.classList.remove('is-dragging');
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('lostpointercapture', endDrag);
+
+  stage.addEventListener('keydown', (event) => {
+    const increments = {
+      ArrowLeft: [0, -28],
+      ArrowRight: [0, 28],
+      ArrowUp: [-8, 0],
+      ArrowDown: [8, 0],
+    };
+    const change = increments[event.key];
+    if (!change) return;
+    event.preventDefault();
+    rotation = {
+      x: Math.max(-22, Math.min(22, rotation.x + change[0])),
+      y: rotation.y + change[1],
+    };
+    render();
+  });
+
+  $$('[data-case-turn]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.dataset.caseTurn === 'reset') {
+        rotation = { ...initial };
+      } else {
+        rotation = {
+          ...rotation,
+          y: rotation.y + (button.dataset.caseTurn === 'left' ? -45 : 45),
+        };
+      }
+      render();
+      stage.focus();
+    });
+  });
+
+  render();
+}
+
+// =============================================================================
 // FOOTER YEAR
 // =============================================================================
 function setupFooterYear() {
@@ -140,6 +222,7 @@ function setupFooterYear() {
 function boot() {
   setupLoader();
   setupTiltCards();
+  setupInteractiveCase();
   setupFooterYear();
 }
 
