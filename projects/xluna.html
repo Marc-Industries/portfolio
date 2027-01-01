@@ -27,17 +27,21 @@
     .xluna-case-stage { display: grid; min-height: 34rem; place-items: center; overflow: visible; perspective: 1300px; cursor: grab; touch-action: pan-y; outline: none; }
     .xluna-case-stage:focus-visible { outline: 1px solid var(--accent-crimson); outline-offset: 6px; }
     .xluna-case-stage.is-dragging { cursor: grabbing; }
-    .xluna-case-model { --case-width: min(22vw, 250px); --case-depth: 20px; --case-height: calc(var(--case-width) * 1.4); position: relative; width: var(--case-width); height: var(--case-height); transform: rotateX(-6deg) rotateY(-28deg); transform-style: preserve-3d; transition: transform 160ms ease-out; }
+    .xluna-case-model { --case-width: min(22vw, 250px); --case-depth: 26px; --case-height: calc(var(--case-width) * 1.4); position: relative; width: var(--case-width); height: var(--case-height); transform: rotateX(-6deg) rotateY(-28deg); transform-style: preserve-3d; transition: transform 160ms ease-out; }
     .xluna-case-stage.is-dragging .xluna-case-model { transition: none; }
-    .xluna-case-face { position: absolute; box-sizing: border-box; border: 1px solid rgba(255,255,255,.16); backface-visibility: hidden; }
+    .xluna-case-face { position: absolute; box-sizing: border-box; border: 1px solid rgba(225,229,238,.48); backface-visibility: hidden; }
     .xluna-case-front, .xluna-case-back { inset: 0; border-radius: 4px; background-repeat: no-repeat; background-size: 100% 100%; background-position: center; box-shadow: 0 18px 28px rgba(0,0,0,.5); }
     .xluna-case-front { transform: translateZ(calc(var(--case-depth) / 2)); }
     .xluna-case-back { transform: rotateY(180deg) translateZ(calc(var(--case-depth) / 2)); }
+    .xluna-case-front::before, .xluna-case-back::before { position: absolute; inset: 0; content: ''; border: 3px solid rgba(235,238,247,.7); border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(5,6,12,.65); pointer-events: none; }
     .xluna-case-front::after, .xluna-case-back::after { position: absolute; inset: 0; content: ''; background: linear-gradient(110deg, rgba(255,255,255,.16), transparent 25%, transparent 76%, rgba(0,0,0,.18)); pointer-events: none; }
-    .xluna-case-spine { left: calc((100% - var(--case-depth)) / 2); width: var(--case-depth); height: 100%; transform: rotateY(90deg) translateZ(calc(var(--case-width) / 2)); display: grid; place-items: center; overflow: hidden; background: linear-gradient(90deg, #d7d9d4, #191821 22%, #090a10 78%, #c8cbc5); color: #f5f2ff; }
-    .xluna-case-spine span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 11px 'Space Grotesk', sans-serif; letter-spacing: .22em; text-shadow: 0 0 8px #8e42ef; }
-    .xluna-case-edge { background: linear-gradient(180deg, #46454e, #111117 22%, #27252e 50%, #08090d 78%, #55545a); }
-    .xluna-case-left { top: 0; left: calc((100% - var(--case-depth)) / 2); width: var(--case-depth); height: 100%; transform: rotateY(-90deg) translateZ(calc(var(--case-width) / 2)); }
+    .xluna-case-spine { left: calc((100% - var(--case-depth)) / 2); width: var(--case-depth); height: 100%; transform: rotateY(-90deg) translateZ(calc(var(--case-width) / 2)); background: #101117 url('/assets/img/xluna-case-spine.jpeg') center / 100% 100% no-repeat; }
+    .xluna-case-edge { background: linear-gradient(180deg, #a5a6ad, #41414a 10%, #111219 25%, #34333d 52%, #111219 78%, #898991); }
+    .xluna-case-left { top: 0; left: calc((100% - var(--case-depth)) / 2); width: var(--case-depth); height: 100%; transform: rotateY(90deg) translateZ(calc(var(--case-width) / 2)); display: grid; place-items: center; overflow: hidden; }
+    .xluna-case-left::before, .xluna-case-left::after { position: absolute; top: 12px; bottom: 12px; width: 1px; content: ''; background: linear-gradient(transparent, rgba(184,115,255,.9) 12%, rgba(184,115,255,.9) 88%, transparent); box-shadow: 0 0 5px #8e42ef; pointer-events: none; }
+    .xluna-case-left::before { left: 3px; }
+    .xluna-case-left::after { right: 3px; }
+    .xluna-case-left span { position: relative; z-index: 1; writing-mode: vertical-rl; transform: rotate(180deg); color: #f5f2ff; font: 700 11px 'Space Grotesk', sans-serif; letter-spacing: .22em; text-shadow: 0 0 8px #8e42ef; }
     .xluna-case-top, .xluna-case-bottom { left: 0; width: 100%; height: var(--case-depth); }
     .xluna-case-top { top: calc((100% - var(--case-depth)) / 2); transform: rotateX(90deg) translateZ(calc(var(--case-height) / 2)); }
     .xluna-case-bottom { top: calc((100% - var(--case-depth)) / 2); transform: rotateX(-90deg) translateZ(calc(var(--case-height) / 2)); }
@@ -51,7 +55,7 @@
       .xluna-showcase-layout { grid-template-columns: 1fr; }
       .xluna-case-aside { position: static; padding-top: 0; }
       .xluna-case-stage { min-height: 30rem; }
-      .xluna-case-model { --case-width: min(64vw, 240px); --case-depth: 18px; }
+      .xluna-case-model { --case-width: min(64vw, 240px); --case-depth: 22px; }
     }
     @media (max-width: 768px) {
       .xluna-hero-shot { width: calc(100% + 2rem); margin: 0 -1rem; aspect-ratio: 3 / 2; }
@@ -178,8 +182,8 @@
           <div class="xluna-case-model" data-xluna-case-model>
             <div class="xluna-case-face xluna-case-front" style="background-image:url('/assets/img/xluna-case-front.jpeg')" aria-hidden="true"></div>
             <div class="xluna-case-face xluna-case-back" style="background-image:url('/assets/img/xluna-case-back.jpeg')" aria-hidden="true"></div>
-            <div class="xluna-case-face xluna-case-spine" aria-hidden="true"><span>XLUNA</span></div>
-            <div class="xluna-case-face xluna-case-edge xluna-case-left" aria-hidden="true"></div>
+            <div class="xluna-case-face xluna-case-spine" aria-hidden="true"></div>
+            <div class="xluna-case-face xluna-case-edge xluna-case-left" aria-hidden="true"><span>XLUNA</span></div>
             <div class="xluna-case-face xluna-case-edge xluna-case-top" aria-hidden="true"></div>
             <div class="xluna-case-face xluna-case-edge xluna-case-bottom" aria-hidden="true"></div>
           </div>
