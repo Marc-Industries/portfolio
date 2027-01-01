@@ -192,13 +192,10 @@ function setupInteractiveCase() {
 
   $$('[data-case-turn]').forEach((button) => {
     button.addEventListener('click', () => {
-      if (button.dataset.caseTurn === 'reset') {
-        rotation = { ...initial };
+      if (button.dataset.caseTurn === 'back') {
+        rotation = { x: -6, y: initial.y + 180 };
       } else {
-        rotation = {
-          ...rotation,
-          y: rotation.y + (button.dataset.caseTurn === 'left' ? -45 : 45),
-        };
+        rotation = { ...initial };
       }
       render();
       stage.focus();
