@@ -175,8 +175,8 @@ function setupInteractiveCase() {
 
   stage.addEventListener('keydown', (event) => {
     const increments = {
-      ArrowLeft: [0, -28],
-      ArrowRight: [0, 28],
+      ArrowLeft: [0, -45],
+      ArrowRight: [0, 45],
       ArrowUp: [-8, 0],
       ArrowDown: [8, 0],
     };
@@ -188,18 +188,6 @@ function setupInteractiveCase() {
       y: rotation.y + change[1],
     };
     render();
-  });
-
-  $$('[data-case-turn]').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (button.dataset.caseTurn === 'back') {
-        rotation = { x: -6, y: initial.y + 180 };
-      } else {
-        rotation = { ...initial };
-      }
-      render();
-      stage.focus();
-    });
   });
 
   render();

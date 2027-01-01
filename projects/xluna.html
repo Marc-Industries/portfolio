@@ -29,9 +29,9 @@
     .xluna-case-model { --case-width: min(26vw, 320px); --case-depth: 24px; --case-height: calc(var(--case-width) * 1.4); position: relative; width: var(--case-width); height: var(--case-height); transform: rotateX(-6deg) rotateY(-28deg); transform-style: preserve-3d; transition: transform 160ms ease-out; filter: drop-shadow(0 26px 28px rgba(0,0,0,.55)); }
     .xluna-case-stage.is-dragging .xluna-case-model { transition: none; }
     .xluna-case-face { position: absolute; box-sizing: border-box; border: 1px solid rgba(255,255,255,.16); backface-visibility: hidden; }
-    .xluna-case-front, .xluna-case-back { inset: 0; border-radius: 4px; background-repeat: no-repeat; background-size: 212% 100%; }
-    .xluna-case-front { transform: translateZ(calc(var(--case-depth) / 2)); background-position: right center; }
-    .xluna-case-back { transform: rotateY(180deg) translateZ(calc(var(--case-depth) / 2)); background-position: left center; }
+    .xluna-case-front, .xluna-case-back { inset: 0; border-radius: 4px; background-repeat: no-repeat; background-size: 100% 100%; background-position: center; }
+    .xluna-case-front { transform: translateZ(calc(var(--case-depth) / 2)); }
+    .xluna-case-back { transform: rotateY(180deg) translateZ(calc(var(--case-depth) / 2)); }
     .xluna-case-front::after, .xluna-case-back::after { position: absolute; inset: 0; content: ''; background: linear-gradient(110deg, rgba(255,255,255,.16), transparent 25%, transparent 76%, rgba(0,0,0,.18)); pointer-events: none; }
     .xluna-case-spine { left: calc((100% - var(--case-depth)) / 2); width: var(--case-depth); height: 100%; transform: rotateY(90deg) translateZ(calc(var(--case-width) / 2)); display: grid; place-items: center; overflow: hidden; background: linear-gradient(90deg, #d7d9d4, #191821 22%, #090a10 78%, #c8cbc5); color: #f5f2ff; }
     .xluna-case-spine span { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 11px 'Space Grotesk', sans-serif; letter-spacing: .22em; text-shadow: 0 0 8px #8e42ef; }
@@ -40,9 +40,6 @@
     .xluna-case-top, .xluna-case-bottom { left: 0; width: 100%; height: var(--case-depth); }
     .xluna-case-top { top: calc((100% - var(--case-depth)) / 2); transform: rotateX(90deg) translateZ(calc(var(--case-height) / 2)); }
     .xluna-case-bottom { top: calc((100% - var(--case-depth)) / 2); transform: rotateX(-90deg) translateZ(calc(var(--case-height) / 2)); }
-    .xluna-case-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; }
-    .xluna-case-controls .btn { cursor: pointer; }
-    .xluna-case-instructions { margin: .75rem 0 0; color: var(--text-2); text-align: center; font: 9px/1.6 'IBM Plex Mono', monospace; letter-spacing: .08em; }
     .xluna-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
     .xluna-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
     .xluna-gallery-item { margin: 0; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
@@ -169,20 +166,15 @@
       </div>
 
       <aside class="xluna-case-aside" aria-label="Interactive XLuna game case">
-        <div class="xluna-case-stage" data-xluna-case-stage tabindex="0" role="group" aria-label="Interactive Xbox 360 game case. Drag to rotate or use the arrow keys.">
+        <div class="xluna-case-stage" data-xluna-case-stage tabindex="0" role="group" aria-label="Interactive Xbox 360 game case. Drag to rotate and view both sides, or use the arrow keys.">
           <div class="xluna-case-model" data-xluna-case-model>
-            <div class="xluna-case-face xluna-case-front" style="background-image:url('/assets/img/xluna-case-wrap.jpeg')" aria-hidden="true"></div>
-            <div class="xluna-case-face xluna-case-back" style="background-image:url('/assets/img/xluna-case-wrap.jpeg')" aria-hidden="true"></div>
+            <div class="xluna-case-face xluna-case-front" style="background-image:url('/assets/img/xluna-case-front.jpeg')" aria-hidden="true"></div>
+            <div class="xluna-case-face xluna-case-back" style="background-image:url('/assets/img/xluna-case-back.jpeg')" aria-hidden="true"></div>
             <div class="xluna-case-face xluna-case-spine" aria-hidden="true"><span>XLUNA</span></div>
             <div class="xluna-case-face xluna-case-edge xluna-case-left" aria-hidden="true"></div>
             <div class="xluna-case-face xluna-case-edge xluna-case-top" aria-hidden="true"></div>
             <div class="xluna-case-face xluna-case-edge xluna-case-bottom" aria-hidden="true"></div>
           </div>
-        </div>
-        <div class="xluna-case-controls" role="group" aria-label="Show case front or back">
-          <button class="btn" type="button" data-case-turn="front">FRONT</button>
-          <button class="btn" type="button" data-case-turn="back">BACK</button>
-          <button class="btn" type="button" data-case-turn="reset">RESET</button>
         </div>
       </aside>
     </div>
@@ -254,6 +246,6 @@
       </div>
     </div>
   </footer>
-  <script type="module" src="/assets/project.js?v=20270101-xluna-case-controls"></script>
+  <script type="module" src="/assets/project.js?v=20270101-xluna-case-sides"></script>
 </body>
 </html>
