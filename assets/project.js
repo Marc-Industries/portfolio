@@ -159,7 +159,7 @@ function setupInteractiveCase() {
     if (!drag || drag.pointerId !== event.pointerId) return;
     rotation = {
       x: Math.max(-22, Math.min(22, drag.startX - (event.clientY - drag.y) * 0.35)),
-      y: drag.startY + (event.clientX - drag.x) * 0.55,
+      y: drag.startY + (event.clientX - drag.x) * 0.9,
     };
     render();
   });
