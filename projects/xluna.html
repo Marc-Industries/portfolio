@@ -24,10 +24,10 @@
     .xluna-showcase-sections .cs-section { padding: 2rem 0; }
     .xluna-showcase-sections .cs-section:first-child { border-top: none; }
     .xluna-case-aside { position: sticky; top: 6rem; min-width: 0; padding-top: 2rem; }
-    .xluna-case-stage { display: grid; min-height: 31rem; place-items: center; perspective: 1300px; cursor: grab; touch-action: pan-y; outline: none; }
+    .xluna-case-stage { display: grid; min-height: 34rem; place-items: center; overflow: visible; perspective: 1300px; cursor: grab; touch-action: pan-y; outline: none; }
     .xluna-case-stage:focus-visible { outline: 1px solid var(--accent-crimson); outline-offset: 6px; }
     .xluna-case-stage.is-dragging { cursor: grabbing; }
-    .xluna-case-model { --case-width: min(26vw, 320px); --case-depth: 24px; --case-height: calc(var(--case-width) * 1.4); position: relative; width: var(--case-width); height: var(--case-height); transform: rotateX(-6deg) rotateY(-28deg); transform-style: preserve-3d; transition: transform 160ms ease-out; }
+    .xluna-case-model { --case-width: min(22vw, 250px); --case-depth: 20px; --case-height: calc(var(--case-width) * 1.4); position: relative; width: var(--case-width); height: var(--case-height); transform: rotateX(-6deg) rotateY(-28deg); transform-style: preserve-3d; transition: transform 160ms ease-out; }
     .xluna-case-stage.is-dragging .xluna-case-model { transition: none; }
     .xluna-case-face { position: absolute; box-sizing: border-box; border: 1px solid rgba(255,255,255,.16); backface-visibility: hidden; }
     .xluna-case-front, .xluna-case-back { inset: 0; border-radius: 4px; background-repeat: no-repeat; background-size: 100% 100%; background-position: center; box-shadow: 0 18px 28px rgba(0,0,0,.5); }
@@ -50,8 +50,8 @@
     @media (max-width: 900px) {
       .xluna-showcase-layout { grid-template-columns: 1fr; }
       .xluna-case-aside { position: static; padding-top: 0; }
-      .xluna-case-stage { min-height: 28rem; }
-      .xluna-case-model { --case-width: min(72vw, 290px); --case-depth: 20px; }
+      .xluna-case-stage { min-height: 30rem; }
+      .xluna-case-model { --case-width: min(64vw, 240px); --case-depth: 18px; }
     }
     @media (max-width: 768px) {
       .xluna-hero-shot { width: calc(100% + 2rem); margin: 0 -1rem; aspect-ratio: 3 / 2; }
