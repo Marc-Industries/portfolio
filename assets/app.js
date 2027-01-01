@@ -38,6 +38,19 @@ const MOBILE  = innerWidth < 768;
 // =============================================================================
 const PROJECTS = [
   {
+    id: 'xluna',
+    name: 'XLuna',
+    year: '2026–2027',
+    domain: 'integration',
+    domainLabel: 'XBOX 360',
+    headline: 'Amazon Luna cloud gaming on Xbox 360',
+    body: 'Native Xbox 360 client with Luna sign-in, library browsing, WebRTC gameplay streaming, controller input, diagnostics and optional trailer previews.',
+    tags: ['C++', 'Xbox 360 XDK', 'WebRTC', 'H.264', 'Direct3D 9'],
+    featured: true,
+    image: '/assets/img/xluna-logo.jpg',
+    link: '/projects/xluna.html',
+  },
+  {
     id: 'albasat',
     name: 'AlbaSat',
     year: '2026',
@@ -693,7 +706,7 @@ function projectCard(p, featured) {
   const card = el('article', { class: 'card corner-brackets' + (featured ? ' project-featured' : '') });
 
   if (featured) {
-    const visual = el('div', { class: 'project-visual' });
+    const visual = el('div', { class: 'project-visual' + (p.id === 'xluna' ? ' project-visual-logo' : '') });
     if (p.image) {
       const img = el('img', { src: p.image, alt: `${p.name} project visual`, loading: 'lazy' });
       visual.appendChild(img);
@@ -722,8 +735,10 @@ function projectCard(p, featured) {
         </svg>`;
       visual.appendChild(placeholder);
     }
-    const overlay = el('div', { class: 'project-visual-overlay' });
-    visual.appendChild(overlay);
+    if (p.id !== 'xluna') {
+      const overlay = el('div', { class: 'project-visual-overlay' });
+      visual.appendChild(overlay);
+    }
 
     const meta = el('div', { class: 'project-visual-meta' },
       el('span', { class: 'badge' }, p.domainLabel)

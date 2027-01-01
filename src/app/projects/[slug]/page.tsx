@@ -17,6 +17,11 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 const CHALLENGES: Record<string, string[]> = {
+  xluna: [
+    'Integrating Luna sign-in, catalog browsing, session setup, WebRTC media and controller input in a native Xbox 360 application.',
+    'Keeping the live H.264 gameplay path independent from optional trailer previews and their decoder workload.',
+    'Presenting rich game metadata and in-game diagnostics in a responsive interface designed for controller navigation.',
+  ],
   bepi: [
     'Operating-Modes feature required per-equipment power × mode matrix — every equipment could have N rows in the budgets table per mode, with cache invalidation across save points.',
     'Privilege escalation via Supabase user_metadata — a user could self-promote to ADMIN. The fix: make mission_members the authoritative role source under RLS.',
@@ -68,6 +73,8 @@ const CHALLENGES: Record<string, string[]> = {
 };
 
 const SOLUTIONS: Record<string, string> = {
+  xluna:
+    'A native C++/XDK client handles Luna authentication, library and session flows, then hands media to a dedicated WebRTC gameplay path. Controller input and diagnostics are integrated with the Xbox UI; trailer previews use a separate FFmpeg decoder and can be disabled.',
   bepi:
     'Operating-Modes delivered as a dedicated settings UI + budget editor matrix, with a UNIQUE (node_id, budget_type, operating_mode_id) constraint and explicit session_state invalidation on every save point. The privilege-escalation vector was closed by making mission_members the single source of truth for role, with all writes forced through the user client (RLS-aware) and only the service client reserved for migrations and Edge Functions. All scientific dependencies are pinned to a tested set, with a pre-deploy import check.',
   'space-mission-sim':
@@ -93,6 +100,11 @@ const SOLUTIONS: Record<string, string> = {
 };
 
 const LESSONS: Record<string, string[]> = {
+  xluna: [
+    'Keep optional media features isolated from the latency-sensitive gameplay pipeline.',
+    'Design for the actual target device: controller-first interaction and console resource constraints shape the whole application.',
+    'Treat streaming, input, rendering and account/session state as one end-to-end system.',
+  ],
   bepi: [
     'RLS alone is not enough — refresh-token rotation and cookie persistence are needed to avoid reading another tenant\'s data on an expired JWT.',
     'Cache invalidation is the hard part of Streamlit. Pop session_state on every save point.',

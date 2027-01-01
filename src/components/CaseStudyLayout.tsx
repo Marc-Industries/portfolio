@@ -15,6 +15,9 @@ interface CaseStudyProps {
     metrics?: { label: string; value: string }[];
     repo?: string;
     demo?: string;
+    releaseUrl?: string;
+    downloadUrl?: string;
+    gallery?: { src: string; alt: string }[];
     year: string;
     visibility: string;
   };
@@ -32,7 +35,8 @@ const SECTION_LABELS = [
   '06 SOLUTION',
   '07 RESULT',
   '08 LESSONS LEARNED',
-  '09 DEMO / REPOSITORY',
+  '09 PROJECT GALLERY',
+  '10 PROJECT LINKS',
 ];
 
 export function CaseStudy({ project, challenges, solution, lessons }: CaseStudyProps) {
@@ -111,11 +115,40 @@ export function CaseStudy({ project, challenges, solution, lessons }: CaseStudyP
             </ul>
           } />
 
+          {project.gallery && project.gallery.length > 0 && (
+            <section aria-label="Project screenshots">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="section-index">09</span>
+                <span className="hairline w-12" />
+                <span className="section-index opacity-60">PROJECT GALLERY</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {project.gallery.map(image => (
+                  <a
+                    key={image.src}
+                    href={image.src}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block overflow-hidden border border-line hover:border-accent-cyan transition-colors"
+                  >
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      loading="lazy"
+                      className="w-full aspect-video object-contain bg-space-950"
+                    />
+                    <span className="sr-only">Open full-size screenshot</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
           <div>
             <div className="flex items-center gap-3 mb-3">
-              <span className="section-index">09</span>
+              <span className="section-index">{project.gallery?.length ? '10' : '09'}</span>
               <span className="hairline w-12" />
-              <span className="section-index opacity-60">DEMO / REPOSITORY</span>
+              <span className="section-index opacity-60">PROJECT LINKS</span>
             </div>
             <div className="flex flex-wrap gap-3">
               {project.demo && (
@@ -126,6 +159,16 @@ export function CaseStudy({ project, challenges, solution, lessons }: CaseStudyP
               {project.repo && (
                 <a href={project.repo} target="_blank" rel="noreferrer" className="btn">
                   Source ↗
+                </a>
+              )}
+              {project.releaseUrl && (
+                <a href={project.releaseUrl} target="_blank" rel="noreferrer" className="btn">
+                  Release ↗
+                </a>
+              )}
+              {project.downloadUrl && (
+                <a href={project.downloadUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
+                  Download XEX ↓
                 </a>
               )}
               <Link href="/" className="btn">← Back to portfolio</Link>

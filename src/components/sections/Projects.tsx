@@ -88,7 +88,8 @@ export function Projects({ data }: { data: Project[] }) {
 }
 
 function FeaturedCard({ project, index, inView }: { project: Project; index: number; inView: boolean }) {
-  const [src, setSrc] = useState<string | null>(null);
+  const [src, setSrc] = useState<string | null>(project.image ?? null);
+  const isLogo = project.id === 'xluna';
   useState(() => { /* placeholder for image probe */ });
 
   // Probe for project-specific still (P1, P2, ...)
@@ -126,11 +127,11 @@ function FeaturedCard({ project, index, inView }: { project: Project; index: num
       {/* Visual area */}
       <div className="relative h-48 -m-6 mb-4 overflow-hidden border-b border-line">
         {src ? (
-          <img src={src} alt="" className="w-full h-full object-cover" style={{ filter: 'contrast(1.05) saturate(1.1) brightness(0.7)' }} />
+          <img src={src} alt="" loading="lazy" className={`w-full h-full ${isLogo ? 'object-contain bg-space-950' : 'object-cover'}`} style={{ filter: isLogo ? 'none' : 'contrast(1.05) saturate(1.1) brightness(0.7)' }} />
         ) : (
           <ProjectVisualPlaceholder visual={project.visual} />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-space-900 via-space-900/40 to-transparent" />
+        {!isLogo && <div className="absolute inset-0 bg-gradient-to-t from-space-900 via-space-900/40 to-transparent" />}
         <div className="absolute top-3 left-3 flex items-center gap-2">
           <span className="mono text-[9px] tracking-[0.32em] text-accent-crimson bg-space-900/80 px-2 py-1 border border-line">
             {project.category.toUpperCase()}

@@ -11,10 +11,12 @@ This site is designed as a "Mission Control" interface, utilizing a cinematic re
 - **Frontend**: Plain HTML5, CSS3 (Custom Properties), Vanilla JavaScript (ES Modules).
 - **Visuals**: Three.js (Procedural Planets), FFmpeg (Scrub-ready video pipeline), CSS 3D Transforms.
 - **Backend/Tools**: Python, FastAPI, Supabase (PostgreSQL + RLS), Node.js.
+- **Console & Streaming**: C++, Xbox 360 XDK, WebRTC, H.264, Direct3D 9, FFmpeg.
 - **Aerospace**: ANSYS, SolidWorks, MATLAB, ECSS Standards.
 
 ## 🛰 Featured Projects
 
+- **XLuna**: A native Amazon Luna cloud-gaming client for Xbox 360, featuring WebRTC gameplay streaming, H.264 video, controller input, diagnostics, and an isolated optional trailer player. [Case study](projects/xluna.html) · [GitHub](https://github.com/Marc-Industries/XLuna) · [Latest XEX](https://github.com/Marc-Industries/XLuna/releases/download/v1.2.2/XLuna.xex).
 - **BEPI**: A full-stack MBSE platform for aerospace project integration, managing requirements and budgets under ECSS standards.
 - **AlbaSat**: Structural and Thermal Model (STM) qualification and FEM-to-test correlation for a 2U CubeSat mission.
 - **AI Automation**: A suite of tools including **Instant Translate** (Gemini 1.5 Flash) and **Spese Smart** (Semantic Finance Parsing).

@@ -22,6 +22,10 @@ export interface Project {
   metrics?: { label: string; value: string }[];
   repo?: string;
   demo?: string;
+  releaseUrl?: string;
+  downloadUrl?: string;
+  image?: string;
+  gallery?: { src: string; alt: string }[];
   year: string;
   featured: boolean;
   visual: 'satellite' | 'orbit' | 'language' | 'finance' | 'workflow' | 'cloud' | 'shipping' | 'timezone' | 'automation';
@@ -58,6 +62,42 @@ export interface Certification {
   year?: string;
   status: 'completed' | 'in-progress' | 'planned';
 }
+
+const XLUNA_SCREENSHOTS: NonNullable<Project['gallery']> = [
+  {
+    src: 'https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/e5d1ee7b-46d2-437a-88e9-5605826c0818.png',
+    alt: 'XLuna Home dashboard with featured game and library shelves',
+  },
+  {
+    src: 'https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/50671922-fe37-4ce2-a59d-c10b66eaf838.png',
+    alt: 'XLuna focused game tile with quick actions',
+  },
+  {
+    src: 'https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/6837d2db-a7d8-48ca-bbaa-1353d1eb8c91.png',
+    alt: 'XLuna All Games browser with genre filters',
+  },
+  {
+    src: 'https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/a91ae07b-77c8-4dc4-b5bc-51e203a99be2.png',
+    alt: 'XLuna game details page with metadata and related titles',
+  },
+  {
+    src: 'https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/9857a834-c0d7-4e5f-9792-330f0a594d0f.png',
+    alt: 'XLuna in-game menu and stream controls',
+  },
+  {
+    src: 'https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/7dda6ef6-1caa-4f1a-9d0d-8443e7385fe2.png',
+    alt: 'XLuna in-game controls hint',
+  },
+  {
+    src: 'https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/8c27e422-2995-44d6-8c96-068aeaa35e75.png',
+    alt: 'Compact XLuna FPS indicator',
+  },
+  {
+    src: 'https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/cc635ca0-0125-4b28-afa6-4fac7c3afe58.png',
+    alt: 'XLuna detailed stream telemetry overlay',
+  },
+];
+const XLUNA_LOGO = '/assets/img/xluna-logo.jpg';
 
 // =============================================================================
 // PROJECTS
@@ -97,6 +137,30 @@ export const data = {
 
   // ---------------------------------------------------------------------------
   projects: [
+    {
+      id: 'xluna',
+      slug: 'xluna',
+      name: 'XLuna',
+      tagline: 'Amazon Luna cloud gaming on Xbox 360',
+      category: 'integration',
+      visibility: 'PUBLIC' as ProjectVisibility,
+      year: '2026–2027',
+      featured: true,
+      problem:
+        'Bring Amazon Luna cloud gaming to Xbox 360 with account and catalog flows, responsive game controls, and a stable low-latency stream within the constraints of the console.',
+      role: 'Creator and developer — native Xbox application, Luna integration, WebRTC streaming, controller support, diagnostics, and release pipeline.',
+      stack: ['C++', 'Xbox 360 XDK', 'WebRTC', 'H.264', 'Direct3D 9', 'FFmpeg'],
+      architecture:
+        'A native Xbox 360 application connects to Amazon Luna for authentication, catalog and session setup. A custom WebRTC client receives H.264 video and Opus audio, renders through Direct3D 9, and sends controller input over the data channel. Optional trailer previews run in a separate FFmpeg decoder path.',
+      result:
+        'A public, retail-encrypted Xbox 360 release (v1.2.2) with live sign-in, library browsing, game launch, streaming, in-game diagnostics, and optional trailer previews. The trailer decoder remains separate from the gameplay stream.',
+      repo: 'https://github.com/Marc-Industries/XLuna',
+      releaseUrl: 'https://github.com/Marc-Industries/XLuna/releases/tag/v1.2.2',
+      downloadUrl: 'https://github.com/Marc-Industries/XLuna/releases/download/v1.2.2/XLuna.xex',
+      image: XLUNA_LOGO,
+      gallery: XLUNA_SCREENSHOTS,
+      visual: 'cloud' as const,
+    },
     {
       id: 'bepi',
       slug: 'bepi',

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>XLuna · Case Study · Matteo Marcon</title>
+  <meta name="description" content="XLuna brings Amazon Luna cloud gaming to Xbox 360 with a native client, WebRTC gameplay streaming, controller support and an optional trailer player." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="XLuna · Amazon Luna on Xbox 360" />
+  <meta property="og:description" content="A native Xbox 360 cloud-gaming client built around WebRTC, H.264 and controller-first interaction." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/e5d1ee7b-46d2-437a-88e9-5605826c0818.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/projects.css" />
+  <style>
+    .xluna-hero-shot { position: relative; overflow: hidden; border: 1px solid var(--line-strong); background: var(--bg-2); }
+    .xluna-hero-shot img { display: block; width: 100%; height: auto; object-fit: contain; filter: contrast(1.04) saturate(1.05) brightness(.82); }
+    .xluna-hero-caption { position: absolute; inset: auto 0 0; padding: 2rem 1rem .85rem; background: linear-gradient(transparent, rgba(5,0,0,.8)); color: var(--text-0); font: 9px 'IBM Plex Mono', monospace; letter-spacing: .2em; }
+    .xluna-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .xluna-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+    .xluna-gallery-item { margin: 0; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+    .xluna-gallery-item a { display: block; }
+    .xluna-gallery-item img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #07090d; }
+    .xluna-gallery-item figcaption { padding: .65rem .75rem; color: var(--text-2); font: 9px/1.5 'IBM Plex Mono', monospace; letter-spacing: .08em; }
+  </style>
+</head>
+<body class="project-page" data-theme="dark">
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="scan-line-global" aria-hidden="true"></div>
+
+  <nav class="nav scrolled" id="nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <img src="/assets/img/logo.jfif" alt="Matteo Marcon" class="brand-img" />
+        <span class="brand-text">M·M</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">MAIN</a></li>
+        <li><a href="/projects/index.html" class="nav-link">PROJECTS</a></li>
+        <li><a href="/recruiter.html">RECRUITER</a></li>
+        <li><a href="/engineering.html">ENGINEERING</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="case-study" id="case">
+    <section class="cs-hero">
+      <div class="container">
+        <div class="cs-back mono"><a href="/projects/index.html">← BACK TO PROJECTS</a></div>
+        <div class="cs-head">
+          <div class="cs-eyebrow mono"><span class="dot fire"></span><span>CLOUD GAMING · XBOX 360 · RELEASE V1.2.2</span></div>
+          <h1 class="cs-title">XLuna</h1>
+          <p class="cs-tagline">Amazon Luna cloud gaming on Xbox 360 — built as a native, controller-first application for the console.</p>
+        </div>
+
+        <div class="cs-metrics">
+          <div class="cs-metric card corner-brackets"><div class="cs-metric-val">XBOX 360</div><div class="cs-metric-key mono">TARGET PLATFORM</div></div>
+          <div class="cs-metric card corner-brackets"><div class="cs-metric-val">WEBRTC</div><div class="cs-metric-key mono">GAME STREAM</div></div>
+          <div class="cs-metric card corner-brackets"><div class="cs-metric-val">H.264</div><div class="cs-metric-key mono">VIDEO</div></div>
+          <div class="cs-metric card corner-brackets"><div class="cs-metric-val">V1.2.2</div><div class="cs-metric-key mono">LATEST RELEASE</div></div>
+        </div>
+
+        <figure class="xluna-hero-shot">
+          <img src="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/e5d1ee7b-46d2-437a-88e9-5605826c0818.png" alt="XLuna Home dashboard showing featured games and the user's library" fetchpriority="high" />
+          <figcaption class="xluna-hero-caption">XLUNA · HOME DASHBOARD · XBOX 360</figcaption>
+        </figure>
+
+        <div class="xluna-links">
+          <a class="btn" href="https://github.com/Marc-Industries/XLuna" target="_blank" rel="noreferrer noopener">GitHub repository ↗</a>
+          <a class="btn" href="https://github.com/Marc-Industries/XLuna/releases/tag/v1.2.2" target="_blank" rel="noreferrer noopener">Release notes ↗</a>
+          <a class="btn btn-primary" href="https://github.com/Marc-Industries/XLuna/releases/download/v1.2.2/XLuna.xex" target="_blank" rel="noreferrer noopener">Download XLuna.xex ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container cs-grid">
+        <div class="cs-num"><div class="cs-num-mark">01</div><div class="cs-num-hairline"></div><div class="cs-num-key mono">THE CHALLENGE</div></div>
+        <div class="cs-body">Bring a modern cloud-gaming service to Xbox 360 as a native application: account sign-in, a browsable game library, reliable session startup, responsive input and a polished interface, all within the console's hardware and development constraints.</div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container cs-grid">
+        <div class="cs-num"><div class="cs-num-mark">02</div><div class="cs-num-hairline"></div><div class="cs-num-key mono">SYSTEM DESIGN</div></div>
+        <div class="cs-body">XLuna connects to Amazon Luna for authentication, profile selection, catalog metadata and game sessions. A custom WebRTC client carries the live media stream; the Xbox controller sends input through the session data channel, while a Direct3D 9 interface handles browsing and in-game overlays.</div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container cs-grid">
+        <div class="cs-num"><div class="cs-num-mark">03</div><div class="cs-num-hairline"></div><div class="cs-num-key mono">STREAMING &amp; SAFETY</div></div>
+        <div class="cs-body">Gameplay uses the existing H.264 video and Opus audio path. Optional HLS/MP4 trailer previews use a separate FFmpeg decoder, so trailer playback stays isolated from the active game stream and can be disabled in Settings.</div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container cs-grid">
+        <div class="cs-num"><div class="cs-num-mark">04</div><div class="cs-num-hairline"></div><div class="cs-num-key mono">FEATURES</div></div>
+        <div class="cs-body">
+          <ul class="cs-list">
+            <li><span class="cs-bullet accent-crimson">›</span><span>Amazon account sign-in, profile selection, game discovery and personal library.</span></li>
+            <li><span class="cs-bullet accent-crimson">›</span><span>Game detail pages with metadata, artwork, screenshots and available trailer previews.</span></li>
+            <li><span class="cs-bullet accent-crimson">›</span><span>Controller-first menus, in-game controls, optional mouse and keyboard support.</span></li>
+            <li><span class="cs-bullet accent-crimson">›</span><span>In-game FPS and stream diagnostics, including RTT and decoder/network telemetry.</span></li>
+            <li><span class="cs-bullet accent-crimson">›</span><span>On-console settings, encrypted session persistence and an XEX updater.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container cs-grid">
+        <div class="cs-num"><div class="cs-num-mark">05</div><div class="cs-num-hairline"></div><div class="cs-num-key mono">TECHNOLOGIES</div></div>
+        <div class="cs-body">
+          <div class="tag-wall">
+            <span class="tag">C++</span><span class="tag">Xbox 360 XDK</span><span class="tag">WebRTC</span>
+            <span class="tag">H.264</span><span class="tag">Opus</span><span class="tag">Direct3D 9</span>
+            <span class="tag">FFmpeg</span><span class="tag">TLS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container cs-grid">
+        <div class="cs-num"><div class="cs-num-mark">06</div><div class="cs-num-hairline"></div><div class="cs-num-key mono">OUTCOME</div></div>
+        <div class="cs-body">The project is published as a retail-encrypted Xbox 360 executable. The v1.2.2 release includes the native Luna client, game browsing and launch flow, live streaming, diagnostics and the optional isolated trailer player.</div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <div class="container">
+        <div class="block-head">
+          <span class="block-num mono">07</span><span class="block-hairline"></span>
+          <span class="block-eyebrow mono">// SCREENSHOT GALLERY</span>
+        </div>
+        <div class="xluna-gallery">
+          <figure class="xluna-gallery-item">
+            <a href="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/50671922-fe37-4ce2-a59d-c10b66eaf838.png" target="_blank" rel="noreferrer noopener">
+              <img src="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/50671922-fe37-4ce2-a59d-c10b66eaf838.png" alt="Focused game tile with quick actions" loading="lazy" />
+            </a><figcaption>HOME · FOCUSED TITLE &amp; QUICK ACTIONS</figcaption>
+          </figure>
+          <figure class="xluna-gallery-item">
+            <a href="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/6837d2db-a7d8-48ca-bbaa-1353d1eb8c91.png" target="_blank" rel="noreferrer noopener">
+              <img src="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/6837d2db-a7d8-48ca-bbaa-1353d1eb8c91.png" alt="All Games page with genre filters and search" loading="lazy" />
+            </a><figcaption>ALL GAMES · GENRES, SEARCH &amp; A–Z</figcaption>
+          </figure>
+          <figure class="xluna-gallery-item">
+            <a href="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/a91ae07b-77c8-4dc4-b5bc-51e203a99be2.png" target="_blank" rel="noreferrer noopener">
+              <img src="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/a91ae07b-77c8-4dc4-b5bc-51e203a99be2.png" alt="Game detail page with metadata and related titles" loading="lazy" />
+            </a><figcaption>GAME PAGE · DETAILS &amp; RELATED TITLES</figcaption>
+          </figure>
+          <figure class="xluna-gallery-item">
+            <a href="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/9857a834-c0d7-4e5f-9792-330f0a594d0f.png" target="_blank" rel="noreferrer noopener">
+              <img src="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/9857a834-c0d7-4e5f-9792-330f0a594d0f.png" alt="XLuna in-game menu" loading="lazy" />
+            </a><figcaption>IN-GAME MENU · CONTROLS &amp; OPTIONS</figcaption>
+          </figure>
+          <figure class="xluna-gallery-item">
+            <a href="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/7dda6ef6-1caa-4f1a-9d0d-8443e7385fe2.png" target="_blank" rel="noreferrer noopener">
+              <img src="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/7dda6ef6-1caa-4f1a-9d0d-8443e7385fe2.png" alt="In-game controls hint" loading="lazy" />
+            </a><figcaption>IN-GAME CONTROLS</figcaption>
+          </figure>
+          <figure class="xluna-gallery-item">
+            <a href="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/8c27e422-2995-44d6-8c96-068aeaa35e75.png" target="_blank" rel="noreferrer noopener">
+              <img src="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/8c27e422-2995-44d6-8c96-068aeaa35e75.png" alt="Compact FPS indicator" loading="lazy" />
+            </a><figcaption>COMPACT FPS OVERLAY</figcaption>
+          </figure>
+          <figure class="xluna-gallery-item">
+            <a href="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/cc635ca0-0125-4b28-afa6-4fac7c3afe58.png" target="_blank" rel="noreferrer noopener">
+              <img src="https://raw.githubusercontent.com/Marc-Industries/XLuna/main/docs/Screenshot/cc635ca0-0125-4b28-afa6-4fac7c3afe58.png" alt="Detailed stream telemetry overlay" loading="lazy" />
+            </a><figcaption>STREAM TELEMETRY · FPS, RTT &amp; DECODER</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-end">
+      <div class="container cs-end-grid">
+        <div class="cs-end-eyebrow mono">XLUNA · XBOX 360</div>
+        <div class="cs-end-actions">
+          <a class="btn" href="/projects/index.html">← All projects</a>
+          <a class="btn" href="https://github.com/Marc-Industries/XLuna/releases/tag/v1.2.2" target="_blank" rel="noreferrer noopener">Release notes ↗</a>
+          <a class="btn btn-primary" href="https://github.com/Marc-Industries/XLuna/releases/download/v1.2.2/XLuna.xex" target="_blank" rel="noreferrer noopener">Download XEX ↓</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-hairline"></div>
+      <div class="footer-bottom mono">
+        <div>© <span id="footer-year">2027</span> Matteo Marcon · All rights reserved.</div>
+        <div class="footer-meta"><span>XLuna · Amazon Luna on Xbox 360</span></div>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/assets/project.js"></script>
+</body>
+</html>

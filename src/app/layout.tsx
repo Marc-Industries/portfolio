@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     'MBSE', 'Digital Twin', 'Space Systems', 'CubeSat', 'Software Engineer', 'AI Automation',
     'Automation Engineer', 'Systems Integration', 'Aerospace Software Engineer',
     'Python Developer', 'Full Stack Developer', 'University of Padua', 'BEPI',
+    'XLuna', 'Amazon Luna', 'Xbox 360', 'WebRTC', 'H.264',
   ],
   authors: [{ name: 'Matteo Marcon' }],
   creator: 'Matteo Marcon',
